@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Farmer Market</title>
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background: #e8f5e9; color: #234b23; }
+header { background: linear-gradient(135deg, #004d40, #43a047); color: white; text-align: center; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+header h1 { margin: 0; color: white; }
+header p { margin-bottom: 0; }
+.container { max-width: 900px; margin: 25px auto; padding: 20px; }
+.box { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 20px; }
+h2, h3 { color: #1b5e20; }
+button { background: #00897b; color: white; border: none; padding: 12px 18px; border-radius: 10px; cursor: pointer; margin: 5px; font-size: 15px; font-weight: bold; transition: 0.3s; }
+button:hover { background: #00695c; transform: scale(1.03); }
+input { display: block; width: 100%; padding: 12px; margin: 12px 0; border: 1px solid #a5d6a7; border-radius: 8px; font-size: 16px; }
+.hidden { display: none; }
+.crop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.crop-card { background: #ffffff; border: 1px solid #b7dfc0; border-radius: 18px; overflow: hidden; box-shadow: 0 5px 15px rgba(46, 125, 50, 0.15); padding-bottom: 18px; transition: transform 0.3s, box-shadow 0.3s; }
+.crop-card:hover { transform: translateY(-5px); box-shadow: 0 8px 22px rgba(0,0,0,0.18); }
+.crop-card img { width: 100%; height: 180px; object-fit: cover; }
+.crop-card h3 { margin: 12px; }
+.crop-card p { margin: 8px 12px; }
+.action-buttons { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0 12px; }
+.call-btn { background: #1976d2; flex: 1; }
+.whatsapp-btn { background: #25D366; flex: 1; }
+.gps-btn { background: #ef6c00; width: 100%; margin: 0 0 10px 0; }
+.back-button { background: #607d8b; }
+footer { text-align: center; padding: 20px; color: #666; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Local Farmer Market</h1>
+    <p>Connecting Farmers Directly with Consumers</p>
+</header>
+
+<div class="container">
+
+<section id="welcome" class="box">
+    <h2>Welcome!</h2>
+    <p>Choose how you want to use our application.</p>
+    <button onclick="showFarmer()">Farmer</button>
+    <button onclick="showConsumer()">Consumer</button>
+</section>
+
+<section id="farmer" class="box hidden">
+    <h2>Farmer Dashboard</h2>
+    <p>Add your fresh crops to the live marketplace.</p>
+    <form id="cropForm">
+        <input type="text" id="farmerName" placeholder="Enter your name (Farmer Name)" required>
+        <input type="tel" id="farmerPhone" placeholder="Enter your 10-digit mobile number" pattern="[0-9]{10}" required>
+        <input type="text" id="cropName" placeholder="Enter crop name (e.g., Tomato)" required>
+        <input type="number" id="cropPrice" placeholder="Price per KG (Rs)" min="1" required>
+        <input type="number" id="cropQuantity" placeholder="Available quantity (KG)" min="1" required>
+        <input type="text" id="cropLocation" placeholder="Enter your village/city location" required>
+        <button type="button" class="gps-btn" onclick="detectGPS()">Capture Current GPS Location</button>
+        <p id="gpsStatus" style="font-size: 13px; color: #555; margin: 4px 0 12px 0;"></p>
+        <label>Upload Crop Photo:</label>
+        <input type="file" id="cropImage" accept="image/*">
+        <button type="submit" id="submitBtn">Upload Harvest Live</button>
+    </form>
+    <p id="uploadMessage" style="font-weight: bold; color: #1b5e20;"></p>
+    <button class="back-button" onclick="goHome()">Back Home</button>
+    <button onclick="showConsumer()">View Marketplace</button>
+</section>
+
+<section id="consumer" class="hidden">
+    <div class="box">
+        <h2>Consumer Marketplace</h2>
+        <p>Fresh crops directly from local farmers.</p>
+        <input type="text" id="searchInput" placeholder="Search crops or location..." oninput="displayCrops()">
+        <button class="back-button" onclick="goHome()">Back Home</button>
+        <button onclick="showFarmer()">Farmer Dashboard</button>
+        <button onclick="fetchCropsFromServer()">Refresh Live Crops</button>
+    </div>
+    <div id="cropList" class="crop-grid"></div>
+</section>
+
+</div>
+
+<footer>Supporting Local Farmers</footer>
+<script src="app.js"></script>
+</body>
+</html>
