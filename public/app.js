@@ -138,6 +138,6 @@ function callFarmer(num) {
 
 function whatsappFarmer(num, crop) {
     const msg = encodeURIComponent("Hello! I saw your fresh " + crop + " on Local Farmer Market.");
-    const waUrl ="https://wa.me" + num.replace(/\D/g, "") + "?text=" + msg;
-    window.open(waUrl, "_blank");
+    const waUrl = "whatsapp://send?phone=91" + num.replace(/\D/g, "").slice(-10) + "&text=" + msg;
+    window.location.href = waUrl;
 }
