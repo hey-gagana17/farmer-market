@@ -137,7 +137,13 @@ function callFarmer(num) {
 }
 
 function whatsappFarmer(num, crop) {
-    const msg = encodeURIComponent("Hello! I saw your fresh " + crop + " on Local Farmer Market.");
-    const waUrl = ["https:", "", "wa.me", "91" + num.replace(/\D/g, "").slice(-10)].join("/") + "?text=" + msg;
-    window.location.href = waUrl;
+  const msg = encodeURIComponent("Hello! I saw your fresh " + crop + " on Local Farmer Market.");
+  const waUrl = ["https:", "", "wa.me", "91" + num.replace(/\D/g, "").slice(-10)].join("/") + "?text=" + msg;
+  const a = document.createElement("a");
+  a.href = waUrl;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
