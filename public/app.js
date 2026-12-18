@@ -22,24 +22,7 @@ function showConsumer() {
     fetchCropsFromServer();
 }
 
-function detectGPS() {
-    const status = document.getElementById("gpsStatus");
-    if (!navigator.geolocation) {
-        status.textContent = "GPS not supported.";
-        return;
-    }
-    status.textContent = "Fetching GPS...";
-    navigator.geolocation.getCurrentPosition(
-        function(pos) {
-            currentLat = pos.coords.latitude;
-            currentLng = pos.coords.longitude;
-            status.textContent = "GPS Locked: " + currentLat.toFixed(4) + ", " + currentLng.toFixed(4);
-        },
-        function() {
-            status.textContent = "Could not access GPS.";
-        }
-    );
-}
+
 
 document.getElementById("cropForm").addEventListener("submit", async function(e) {
     e.preventDefault();
@@ -70,7 +53,7 @@ document.getElementById("cropForm").addEventListener("submit", async function(e)
         msg.textContent = "Harvest uploaded live!";
         alert("Crop uploaded successfully!");
         document.getElementById("cropForm").reset();
-        document.getElementById("gpsStatus").textContent = "";
+        
     } catch (err) {
         alert("Error: " + err.message);
     } finally {
